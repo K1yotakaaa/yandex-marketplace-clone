@@ -1,0 +1,30 @@
+# PHP
+/vendor/
+composer.lock
+
+# Env / secrets
+.env
+.env.local
+*.local.php
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (user content)
+frontend/public/uploads/avatars/*
+!frontend/public/uploads/avatars/.gitkeep
+
+# Logs
+*.log
+php_errors.log
+
+# Node (если есть)
+node_modules/
+npm-debug.log*
