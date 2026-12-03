@@ -1,0 +1,12 @@
+[
+  { "id": "works", "label": "Работаем, чтобы всё работало!", "variant": "promo" },
+  { "id": "speshit", "label": "Спешл" },
+  { "id": "ultima", "label": "Ultima" },
+  { "id": "obzory", "label": "Обзоры" },
+  { "id": "zarubezh", "label": "Из-за рубежа" },
+  { "id": "dom", "label": "Дом" },
+  { "id": "remont", "label": "Ремонт" },
+  { "id": "krasota", "label": "Красота" },
+  { "id": "urlico", "label": "Покупайте как юрлицо" },
+  { "id": "sell", "label": "Продавайте на Маркете" }
+]
