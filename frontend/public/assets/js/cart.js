@@ -18,7 +18,7 @@ if (page) {
 		clearBtn: $('[data-cart-clear]'),
 	}
 
-	let items = [] // [{ osku_id, qty, product }]
+	let items = []
 
 	async function load() {
 		els.loading.hidden = false
@@ -158,12 +158,25 @@ if (page) {
 			window.location.href = '/auth?next=/cart'
 			return
 		}
+
+		const phone = document.getElementById('checkout-phone')?.value.trim()
+		const address = document.getElementById('checkout-address')?.value.trim()
+
+		if (!phone || !address) {
+			alert('Пожалуйста, заполните телефон и адрес доставки')
+			return
+		}
+
 		els.checkoutBtn.disabled = true
 		try {
 			const res = await fetch('/api/checkout', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ delivery_method: 'courier', address: '' }),
+				body: JSON.stringify({
+					delivery_method: 'courier',
+					address: address,
+					phone: phone,
+				}),
 			})
 			const data = await res.json()
 			if (data.ok) {

@@ -35,6 +35,14 @@
                     <span>К оплате</span>
                     <span data-cart-total>0 ₽</span>
                 </div>
+                <div style="margin-bottom: 16px;">
+                    <label style="display:block; font-size:13px; color:var(--ym-text-3); margin-bottom:6px;">Телефон *</label>
+                    <input type="tel" id="checkout-phone" class="field__input" style="width:100%;" placeholder="+7 (777) 123-45-67">
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <label style="display:block; font-size:13px; color:var(--ym-text-3); margin-bottom:6px;">Адрес доставки *</label>
+                    <textarea id="checkout-address" class="field__input" style="width:100%; height:60px; padding-top:10px; resize:none;" placeholder="Город, улица, дом, квартира"></textarea>
+                </div>
                 <button type="button" class="cart-page__checkout" data-cart-checkout>Оформить заказ</button>
                 <button type="button" class="cart-page__clear" data-cart-clear>Очистить корзину</button>
             </aside>
