@@ -1,4 +1,51 @@
+<?php if (str_starts_with($view, 'admin/')): ?>
 <!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title><?= e($title) ?> — Админка</title>
+    <link rel="stylesheet" href="<?= asset('/assets/css/base.css') ?>">
+    <link rel="stylesheet" href="<?= asset('/assets/css/admin.css') ?>">
+    <script>window.__USER__ = <?= json_encode(current_user()) ?>;</script>
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar__logo">
+                <span class="admin-sidebar__logo-mark"></span>
+                Market Admin
+            </div>
+            <nav class="admin-nav">
+                <a href="/admin" class="admin-nav__link <?= $view === 'admin/dashboard' ? 'is-active' : '' ?>">
+                    Дашборд
+                </a>
+                <a href="/admin/products" class="admin-nav__link <?= $view === 'admin/products' ? 'is-active' : '' ?>">
+                    Товары
+                </a>
+                <a href="/admin/orders" class="admin-nav__link <?= $view === 'admin/orders' ? 'is-active' : '' ?>">
+                    Заказы
+                </a>
+                <a href="/admin/users" class="admin-nav__link <?= $view === 'admin/users' ? 'is-active' : '' ?>">
+                    Пользователи
+                </a>
+            </nav>
+            <div class="admin-sidebar__footer">
+                <a href="/" class="admin-nav__link">← На сайт</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <?php require $viewFile ?>
+        </main>
+    </div>
+    <script type="module" src="<?= asset('/assets/js/utils.js') ?>"></script>
+    <?php if (is_file(__DIR__ . '/../../frontend/public/assets/js/' . $js . '.js')): ?>
+        <script type="module" src="<?= asset('/assets/js/' . $js . '.js') ?>"></script>
+    <?php endif ?>
+</body>
+</html>
+<?php exit; endif; ?>
 <html lang="ru">
 <head>
     <meta charset="utf-8">

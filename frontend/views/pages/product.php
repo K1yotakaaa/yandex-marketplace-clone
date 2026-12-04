@@ -182,5 +182,35 @@ foreach ($product['specs'] as $s) {
                 </div>
             </section>
         <?php endif ?>
+
+        <?php
+        $attributes = [];
+        if (!empty($product['attributes'])) {
+            if (is_string($product['attributes'])) {
+                $attributes = json_decode($product['attributes'], true) ?: [];
+            } elseif (is_array($product['attributes'])) {
+                $attributes = $product['attributes'];
+            }
+        }
+        ?>
+        <?php if (!empty($attributes)): ?>
+            <section class="specs" style="margin-top: 24px;">
+                <h2 class="specs__title">Дополнительные параметры</h2>
+                <div class="specs__groups">
+                    <div class="specs__group">
+                        <h3 class="specs__group-title">Технические данные</h3>
+                        <dl class="specs__items">
+                            <?php foreach ($attributes as $key => $value): ?>
+                                <?php if (is_array($value) || is_object($value)) continue; ?>
+                                <div class="specs__item">
+                                    <dt class="specs__label"><?= e(ucfirst(str_replace('_', ' ', $key))) ?></dt>
+                                    <dd class="specs__value"><?= e((string)$value) ?></dd>
+                                </div>
+                            <?php endforeach ?>
+                        </dl>
+                    </div>
+                </div>
+            </section>
+        <?php endif ?>
     </div>
 </div>
