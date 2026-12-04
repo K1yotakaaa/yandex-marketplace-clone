@@ -20,6 +20,8 @@ Thumbs.db
 # Uploads (user content)
 frontend/public/uploads/avatars/*
 !frontend/public/uploads/avatars/.gitkeep
+frontend/public/uploads/products/*
+!frontend/public/uploads/products/.gitkeep
 
 # Logs
 *.log
