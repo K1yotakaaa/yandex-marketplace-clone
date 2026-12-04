@@ -169,6 +169,7 @@ CREATE TABLE orders (
     delivery_method VARCHAR(20) NOT NULL DEFAULT 'courier'
                     CHECK (delivery_method IN ('courier','pickup','post')),
     address         TEXT,
+    phone           VARCHAR(20),
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
