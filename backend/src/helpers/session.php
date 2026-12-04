@@ -11,3 +11,7 @@ function is_admin(): bool {
     return is_authenticated() && ($_SESSION['user']['role'] ?? '') === 'admin';
 }
 function b(bool $v): string { return $v ? 't' : 'f'; }
+
+function is_superadmin(): bool {
+    return is_authenticated() && ($_SESSION['user']['username'] ?? '') === 'admin';
+}

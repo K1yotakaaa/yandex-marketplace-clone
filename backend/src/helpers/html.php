@@ -19,6 +19,7 @@ function render(string $view, array $vars = []): void {
     }
     $css = $vars['css'] ?? $view;
     $js  = $vars['js']  ?? $view;
+    $vars['view'] = $view;
     extract($vars);
     require __DIR__ . '/../../../frontend/views/layout.php';
 }

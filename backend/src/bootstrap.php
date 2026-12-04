@@ -17,6 +17,7 @@ require_once __DIR__ . '/repositories/users.php';
 require_once __DIR__ . '/repositories/cart.php';
 require_once __DIR__ . '/repositories/orders.php';
 require_once __DIR__ . '/repositories/favorites.php';
+require_once __DIR__ . '/repositories/admin.php';
 
 require_once __DIR__ . '/controllers/api_products.php';
 require_once __DIR__ . '/controllers/api_categories.php';
@@ -27,6 +28,7 @@ require_once __DIR__ . '/controllers/api_cart.php';
 require_once __DIR__ . '/controllers/api_checkout.php';
 require_once __DIR__ . '/controllers/api_orders.php';
 require_once __DIR__ . '/controllers/api_favorites.php';
+require_once __DIR__ . '/controllers/api_admin.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

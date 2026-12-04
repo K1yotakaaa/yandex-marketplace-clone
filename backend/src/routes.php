@@ -142,13 +142,49 @@ $router->get('/profile', function () {
 
 $router->get('/about', fn() => render('about', ['title' => 'О компании']));
 
-/* Admin */
-$router->get('/admin',                fn() => render('admin/dashboard',   ['title' => 'Админ-панель']));
-$router->get('/admin/products',       fn() => render('admin/products',    ['title' => 'Товары']));
-$router->get('/admin/products/{id}/edit', fn($p) => render('admin/product-edit', [
-    'title' => 'Редактирование товара', 'productId' => $p['id'],
-]));
-$router->get('/admin/orders',         fn() => render('admin/orders',      ['title' => 'Заказы']));
-$router->get('/admin/users',          fn() => render('admin/users',       ['title' => 'Пользователи']));
+/* Admin API */
+$router->get('/admin/api/dashboard', fn() => api_admin_dashboard_data());
+$router->get('/admin/api/products', fn() => api_admin_products_list());
+$router->get('/admin/api/products/create', fn() => api_admin_product_create());
+$router->post('/admin/api/products/create', fn() => api_admin_product_create());
+$router->get('/admin/api/brands', fn() => api_admin_brands_list());
+$router->get('/admin/api/categories', fn() => api_admin_categories_tree());
+$router->get('/admin/api/products/{id}', fn($p) => api_admin_product_get((int)$p['id']));
+$router->post('/admin/api/products/update', fn() => api_admin_product_update());
+$router->post('/admin/api/products/delete', fn() => api_admin_product_delete());
+$router->post('/admin/api/upload-image', fn() => api_admin_upload_image());
+$router->get('/admin/api/users', fn() => api_admin_users_list());
+$router->post('/admin/api/users/role', fn() => api_admin_user_change_role());
+$router->post('/admin/api/users/delete', fn() => api_admin_user_delete());
+$router->get('/admin/api/orders', fn() => api_admin_orders_list());
+$router->post('/admin/api/orders/status', fn() => api_admin_order_status());
+$router->get('/admin/api/orders/details', fn() => api_admin_order_details());
+$router->get('/admin/api/reports', fn() => api_admin_reports());
+
+/* Admin Pages */
+$router->get('/admin', function () {
+    require_admin();
+    render('admin/dashboard', ['title' => 'Админ-панель', 'js' => 'admin']);
+});
+$router->get('/admin/products', function () {
+    require_admin();
+    render('admin/products', ['title' => 'Товары', 'js' => 'admin']);
+});
+$router->get('/admin/products/create', function () {
+    require_admin();
+    render('admin/product-edit', ['title' => 'Новый товар', 'js' => 'admin']);
+});
+$router->get('/admin/products/{id}/edit', function ($p) {
+    require_admin();
+    render('admin/product-edit', ['title' => 'Редактирование', 'productId' => $p['id'], 'js' => 'admin']);
+});
+$router->get('/admin/orders', function () {
+    require_admin();
+    render('admin/orders', ['title' => 'Заказы', 'js' => 'admin']);
+});
+$router->get('/admin/users', function () {
+    require_admin();
+    render('admin/users', ['title' => 'Пользователи', 'js' => 'admin']);
+});
 
 return $router;

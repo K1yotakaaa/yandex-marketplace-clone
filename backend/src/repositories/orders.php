@@ -1,15 +1,9 @@
 <?php
 declare(strict_types=1);
 
-function order_create(int $userId, string $deliveryMethod, string $address): array {
+function order_create(int $userId, string $deliveryMethod, string $address, string $phone): array {
     $pdo = get_pdo();
-
-    $items = $pdo->prepare("
-        SELECT ci.qty, p.id AS product_id, p.title, p.price
-        FROM cart_items ci
-        JOIN products p ON p.id = ci.product_id
-        WHERE ci.user_id = :uid
-    ");
+    $items = $pdo->prepare("SELECT ci.qty, p.id AS product_id, p.title, p.price FROM cart_items ci JOIN products p ON p.id = ci.product_id WHERE ci.user_id = :uid");
     $items->execute([':uid' => $userId]);
     $rows = $items->fetchAll();
     if (!$rows) throw new RuntimeException('Cart is empty');
@@ -20,8 +14,8 @@ function order_create(int $userId, string $deliveryMethod, string $address): arr
     $pdo->beginTransaction();
     try {
         $insOrder = $pdo->prepare("
-            INSERT INTO orders (order_number, user_id, status, total, delivery_method, address)
-            VALUES (:num, :uid, 'processing', :total, :dm, :addr)
+            INSERT INTO orders (order_number, user_id, status, total, delivery_method, address, phone)
+            VALUES (:num, :uid, 'processing', :total, :dm, :addr, :phone)
             RETURNING id
         ");
         $orderNumber = 'ord_' . strtoupper(bin2hex(random_bytes(3)));
@@ -30,7 +24,8 @@ function order_create(int $userId, string $deliveryMethod, string $address): arr
             ':uid'   => $userId,
             ':total' => $total,
             ':dm'    => $deliveryMethod,
-            ':addr'  => $address !== '' ? $address : null,
+            ':addr'  => $address,
+            ':phone' => $phone,
         ]);
         $orderId = (int)$insOrder->fetchColumn();
 
